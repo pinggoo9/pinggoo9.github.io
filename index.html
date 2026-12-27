@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>핑구딜 — 오늘의 쿠팡 골드박스 특가</title>
+  <meta name="description" content="매일 업데이트되는 오늘의 쿠팡 골드박스 특가를 한눈에 모아보세요." />
+  <meta property="og:title" content="핑구딜 — 오늘의 쿠팡 골드박스 특가" />
+  <meta property="og:description" content="1분이면 다 보는 오늘의 쿠팡 골드박스 특가 모음!" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #191f28;
+      --muted: #6b7684;
+      --line: #ebedf0;
+      --accent: #2f6bff;
+      --accent-soft: #eef3ff;
+      --danger: #e53935;
+      --danger-soft: #fff0f0;
+      --rocket: #0074e9;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--surface);
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.04);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-sub { font-size: 11px; color: var(--muted); line-height: 1.2; }
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .share-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hero {
+      padding: 20px 16px 14px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); }
+    .pill-red { background: var(--danger-soft); color: var(--danger); font-variant-numeric: tabular-nums; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    h1 .hl { color: var(--accent); }
+    .hero-desc {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .hero-meta {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-meta .num { color: var(--danger); }
+    .disclosure {
+      background: #f4f6f8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #4e5968;
+      line-height: 1.45;
+    }
+    .section {
+      padding: 18px 16px 8px;
+      border-top: 8px solid var(--bg);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pick-card {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.12s ease;
+    }
+    .pick-card:active { transform: scale(0.99); }
+    .pick-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #fafafa;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .pick-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pick-body {
+      padding: 14px;
+    }
+    .pick-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .tag-rocket { background: #e8f3ff; color: var(--rocket); }
+    .tag-free { background: #f2f4f6; color: #4e5968; }
+    .top-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .top-scroll::-webkit-scrollbar { display: none; }
+    .top-card {
+      flex: 0 0 156px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+    }
+    .rank-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #191f28;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .top-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #fafafa;
+      display: grid;
+      place-items: center;
+    }
+    .top-img img { width: 100%; height: 100%; object-fit: contain; }
+    .top-info { padding: 10px; }
+    .top-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      height: 36px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      margin-bottom: 6px;
+    }
+    .top-price { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #f9fafb;
+    }
+    .search-input:focus { border-color: var(--accent); background: #fff; }
+    .cat-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #4e5968;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .cat-btn.active {
+      background: #191f28;
+      border-color: #191f28;
+      color: #fff;
+    }
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sort-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .sort-btn {
+      border: none;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sort-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.12s ease;
+    }
+    .card:active { transform: scale(0.985); }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #fafafa;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: contain; }
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 4px;
+    }
+    .card-cat { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .card-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 35px;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-price {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      grid-column: 1 / -1;
+    }
+    footer {
+      border-top: 8px solid var(--bg);
+      padding: 20px 16px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(25, 31, 40, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">핑</div>
+        <div class="brand-text">
+          <div class="brand-sub">오늘의 골드박스 특가</div>
+          <div class="brand-name">핑구딜</div>
+        </div>
+      </div>
+      <button class="share-btn" id="shareBtn" type="button">링크 복사</button>
+    </header>
+
+    <section class="hero">
+      <div class="badges">
+        <span class="pill pill-blue" id="dateBadge">기준일 불러오는 중</span>
+        <span class="pill pill-red" id="countdownBadge">자정까지 --:--:-- 남음</span>
+      </div>
+      <h1>오늘의 쿠팡 골드박스<br><span class="hl">특가 <span id="heroCount">-</span>개</span>, 후딱 체크하세요</h1>
+      <p class="hero-desc">오늘 쿠팡 골드박스 특가를 한곳에 모았어요. 1분이면 다 봐요. 실제 가격·재고는 쿠팡에서 꼭 확인해 주세요.</p>
+      <div class="hero-meta">쿠팡 골드박스 <span class="num" id="metaCount">-</span>개 · 가격·재고는 쿠팡에서 확인</div>
+      <div class="disclosure">ℹ️ 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    </section>
+
+    <section class="section" id="pickSection" hidden>
+      <div class="sec-head">
+        <div class="sec-title">오늘의 1개</div>
+        <div class="sec-sub">골드박스 1번</div>
+      </div>
+      <div id="pickWrap"></div>
+    </section>
+
+    <section class="section" id="topSection" hidden>
+      <div class="sec-head">
+        <div class="sec-title">가장 저렴한 TOP 3</div>
+        <div class="sec-sub">밀어서 보기</div>
+      </div>
+      <div class="top-scroll" id="topWrap"></div>
+    </section>
+
+    <section class="section">
+      <div class="controls">
+        <input class="search-input" id="searchInput" type="search" placeholder="상품명 검색 (예: 냄비, 로션, 세제)" />
+        <div class="cat-row" id="catRow"></div>
+        <div class="sort-bar">
+          <span id="filteredCount">0개</span>
+          <div class="sort-group">
+            <button class="sort-btn active" type="button" data-sort="rank">기본순</button>
+            <button class="sort-btn" type="button" data-sort="price">낮은가격순</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer>
+      <div>마지막 업데이트: <span id="updatedAt">-</span></div>
+      <div>가격과 재고는 쿠팡 사정에 따라 수시로 바뀔 수 있어요.</div>
+      <div>© 핑구딜</div>
+    </footer>
+  </div>
+  <div class="toast" id="toast">링크를 복사했어요!</div>
+
+  <script>
+    const fmt = (n) => Number(n || 0).toLocaleString("ko-KR") + "원";
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const state = {
+      items: [],
+      category: "전체",
+      sort: "rank",
+      query: ""
+    };
+
+    function badgeHtml(item) {
+      if (item.isRocket) return '<span class="tag tag-rocket">로켓배송</span>';
+      if (item.isFreeShipping) return '<span class="tag tag-free">무료배송</span>';
+      return "";
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const kstNow = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const end = new Date(kstNow);
+      end.setHours(24, 0, 0, 0);
+      const diff = Math.max(0, Math.floor((end - kstNow) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+      const s = String(diff % 60).padStart(2, "0");
+      document.getElementById("countdownBadge").textContent = `자정까지 ${h}:${m}:${s} 남음`;
+    }
+
+    function renderCategories() {
+      const counts = new Map();
+      state.items.forEach((it) => counts.set(it.category, (counts.get(it.category) || 0) + 1));
+      const preferred = ["전체", "식품", "생활", "뷰티", "패션", "가전", "레저", "기타"];
+      const cats = preferred.filter((c) => c === "전체" || counts.has(c));
+      for (const c of counts.keys()) {
+        if (!cats.includes(c)) cats.push(c);
+      }
+      const row = document.getElementById("catRow");
+      row.innerHTML = cats
+        .map((c) => `<button class="cat-btn ${state.category === c ? "active" : ""}" type="button" data-cat="${esc(c)}">${esc(c)}</button>`)
+        .join("");
+      row.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderPickAndTop() {
+      if (!state.items.length) return;
+      const first = state.items[0];
+      document.getElementById("pickSection").hidden = false;
+      document.getElementById("pickWrap").innerHTML = `
+        <a class="pick-card" href="${esc(first.url)}" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="pick-img-wrap"><img src="${esc(first.image)}" alt="${esc(first.name)}" loading="lazy" /></div>
+          <div class="pick-body">
+            <div class="pick-name">${esc(first.name)}</div>
+            <div class="price-row">
+              <span class="price">${fmt(first.price)}</span>
+              ${badgeHtml(first)}
+            </div>
+          </div>
+        </a>
+      `;
+
+      const cheapest = [...state.items].filter((x) => x.price > 0).sort((a, b) => a.price - b.price).slice(0, 3);
+      if (cheapest.length) {
+        document.getElementById("topSection").hidden = false;
+        document.getElementById("topWrap").innerHTML = cheapest
+          .map((it, i) => `
+            <a class="top-card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer sponsored">
+              <span class="rank-badge">${i + 1}위</span>
+              <div class="top-img"><img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy" /></div>
+              <div class="top-info">
+                <div class="top-name">${esc(it.name)}</div>
+                <div class="top-price">${fmt(it.price)}</div>
+              </div>
+            </a>
+          `)
+          .join("");
+      }
+    }
+
+    function renderGrid() {
+      const q = state.query.trim().toLowerCase();
+      let list = state.items.filter((it) => {
+        if (state.category !== "전체" && it.category !== state.category) return false;
+        if (q && !it.name.toLowerCase().includes(q) && !it.categoryRaw.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (state.sort === "price") {
+        list = [...list].sort((a, b) => (a.price || 999999999) - (b.price || 999999999));
+      } else {
+        list = [...list].sort((a, b) => (a.rank || 999) - (b.rank || 999));
+      }
+      document.getElementById("filteredCount").textContent = `${list.length}개`;
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">조건에 맞는 특가 상품이 없어요.</div>';
+        return;
+      }
+      grid.innerHTML = list
+        .map((it) => `
+          <a class="card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer sponsored">
+            <div class="card-img"><img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy" /></div>
+            <div class="card-body">
+              <div class="card-cat">${esc(it.category)}</div>
+              <div class="card-name">${esc(it.name)}</div>
+              <div class="card-footer">
+                <div class="price-row">
+                  <span class="card-price">${fmt(it.price)}</span>
+                  ${badgeHtml(it)}
+                </div>
+              </div>
+            </div>
+          </a>
+        `)
+        .join("");
+    }
+
+    async function init() {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      document.querySelectorAll(".sort-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sort-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.sort = btn.dataset.sort;
+          renderGrid();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.query = e.target.value;
+        renderGrid();
+      });
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const url = location.href;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: "핑구딜 — 오늘의 쿠팡 골드박스", url });
+            return;
+          }
+        } catch (_) {}
+        try {
+          await navigator.clipboard.writeText(url);
+          const t = document.getElementById("toast");
+          t.classList.add("show");
+          setTimeout(() => t.classList.remove("show"), 1800);
+        } catch (_) {}
+      });
+
+      try {
+        const res = await fetch("./data/goldbox.json?v=" + Date.now());
+        const data = await res.json();
+        state.items = Array.isArray(data.items) ? data.items : [];
+        document.getElementById("dateBadge").textContent = `${data.dateLabel || ""} 기준`;
+        document.getElementById("heroCount").textContent = state.items.length;
+        document.getElementById("metaCount").textContent = state.items.length;
+        document.getElementById("updatedAt").textContent = (data.updatedAt || "").replace("T", " ").slice(0, 16) + " (KST)";
+        renderCategories();
+        renderPickAndTop();
+        renderGrid();
+      } catch (err) {
+        document.getElementById("grid").innerHTML = '<div class="empty">오늘 특가 데이터를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
