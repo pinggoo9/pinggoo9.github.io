@@ -39,8 +39,11 @@ CATEGORY_MAP = {
 }
 
 
-def simplify_category(raw: str) -> str:
+def simplify_category(raw: str, product_name: str = "") -> str:
     raw = (raw or "").strip()
+    name = (product_name or "").strip()
+    if any(w in name for w in ("[로켓프레시]", "볶음밥", "미역", "사과", "파인애플", "쭈꾸미", "샌드위치", "브리오쉬", "아이스티", "젤리", "김", "견과", "콜라")):
+        return "식품"
     if raw in CATEGORY_MAP:
         return CATEGORY_MAP[raw]
     for k, v in CATEGORY_MAP.items():
@@ -95,7 +98,7 @@ def main():
                 "price": price_int,
                 "image": (it.get("productImage") or "").strip(),
                 "url": (it.get("productUrl") or "").strip(),
-                "category": simplify_category(raw_cat),
+                "category": simplify_category(raw_cat, it.get("productName") or ""),
                 "categoryRaw": raw_cat,
                 "isRocket": bool(it.get("isRocket")),
                 "isFreeShipping": bool(it.get("isFreeShipping")),
